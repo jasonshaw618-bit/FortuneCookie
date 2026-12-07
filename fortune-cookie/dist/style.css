@@ -1,0 +1,22 @@
+@font-face{font-family:"Bona Nova";src:url("assets/BonaNova-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:block}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#151515;font:700 16px "Bona Nova"}
+main{background:#b8aa89 url("assets/background.jpg") center center / cover no-repeat;min-height:100vh;min-height:100svh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+button{font:inherit;background:none;border:0;color:#625d55;padding:14px 20px;cursor:pointer}
+button:hover{color:#28231f}button:focus-visible{outline:1px solid #a38e79;border-radius:24px}
+button:disabled{cursor:default}
+.stage{width:min(1040px,98vw,146svh);aspect-ratio:2.24;position:relative;isolation:isolate;touch-action:pan-y;cursor:grab;user-select:none}
+.stage:active{cursor:grabbing}canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#still{position:absolute;left:30%;top:10%;width:40%;height:80%;object-fit:contain;transform:rotate(-9deg);pointer-events:none}.ready #still{visibility:hidden}
+.shadow{position:absolute;left:50%;top:87%;width:22%;height:3.4%;border-radius:50%;background:radial-gradient(ellipse,#56433544,transparent 68%);filter:blur(5px);transform:translateX(-50%) scaleX(calc(1 + var(--p,0)*2.6));opacity:calc(.9 - var(--p,0)*.5)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:620px){.stage{width:100vw;aspect-ratio:1.24}#still{width:64%;left:18%}}
+.actions{display:flex;flex-direction:column;align-items:center;width:208px;height:63px;gap:11px}
+.actions button{border:0;border-radius:4px;background:#fff}
+.actions #action{width:208px}
+.actions .draw-again,.actions #save{height:26px;flex-shrink:0;padding:0;color:#000;font:700 21px/26px "Bona Nova";text-align:center}
+.actions #save{width:99px}
+.actions button:hover:enabled{background:#f6f5f3}
+.actions button:disabled{opacity:.65}
+
+.actions #save{background:#fff;text-align:center;text-decoration:none;cursor:pointer;border-radius:4px;color:#000}.actions #save:hover{background:#f6f5f3}.actions #save:not([href]){pointer-events:none;opacity:.65}
